@@ -1,0 +1,59 @@
+/* 全局样式：统一字体、去除默认边距 */
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa; /* 浅灰色背景，避免页面单调 */
+}
+
+/* 产品卡片样式优化 */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* 鼠标 hover 时的动画效果 */
+}
+.card:hover {
+    transform: translateY(-5px); /* 向上浮动5px */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* 加深阴影 */
+}
+
+/* 购物车商品列表样式 */
+.list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* 商品图片和文字之间的间距 */
+}
+.list-group-item img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover; /* 图片保持比例，不拉伸 */
+}
+.cart-item-info {
+    flex: 1; /* 文字区域占满剩余空间 */
+}
+.cart-item-price {
+    color: #dc3545; /* 红色价格 */
+    font-weight: bold;
+}
+.remove-item {
+    color: #6c757d; /* 灰色删除按钮 */
+    cursor: pointer; /* 鼠标 hover 显示手型 */
+}
+.remove-item:hover {
+    color: #dc3545; /*  hover 时变红色 */
+}
+
+/* 付款弹窗二维码样式 */
+#qrcode img {
+    margin: 0 auto; /* 二维码居中 */
+}
+
+/* 响应式调整：手机端优化 */
+@media (max-width: 576px) {
+    .list-group-item {
+        flex-direction: column; /* 手机端商品信息垂直排列 */
+        text-align: center;
+    }
+    .list-group-item img {
+        width: 120px;
+        height: 90px;
+    }
+}

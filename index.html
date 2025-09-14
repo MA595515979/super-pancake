@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>私人秘密基地</title>
+    <!-- 引入 Bootstrap 框架（简化样式，无需自己写大量CSS） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入自己的CSS文件（后续写美化样式） -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 1. 头部导航栏 -->
+    <nav class="navbar navbar-light bg-light shadow-sm">
+        <div class="container">
+            <h1 class="navbar-brand">私人精选</h1>
+            <!-- 购物车入口（点击显示购物车） -->
+            <button id="cartBtn" class="btn btn-primary">
+                购物车 <span id="cartCount" class="badge bg-danger">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 2. 产品展示区（5件女装） -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">热门私密推荐</h2>
+        <div class="row g-4">
+            <!-- 产品1：飞机杯 -->
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card h-100 shadow">
+                    <!-- 产品图片（用占位图，可替换成自己的图片链接） -->
+                    <img src="https://picsum.photos/id/65/500/300" class="card-img-top" alt="夏季连衣裙">
+                    <div class="card-body">
+                        <h5 class="card-title">飞机杯</h5>
+                        <p class="card-text">1比1 模板</p>
+                        <p class="card-text text-danger fs-5">¥199</p>
+                        <!-- 加入购物车按钮（绑定JS事件） -->
+                        <button class="add-to-cart btn btn-success w-100" 
+                                data-id="1" 
+                                data-name="飞机杯" 
+                                data-price="199" 
+                                data-img="https://picsum.photos/id/65/500/300">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品2：润滑液 -->
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card h-100 shadow">
+                    <img src="https://picsum.photos/id/21/500/300" class="card-img-top" alt="牛仔外套">
+                    <div class="card-body">
+                        <h5 class="card-title">超级润滑</h5>
+                        <p class="card-text">简答携带方便使用</p>
+                        <p class="card-text text-danger fs-5">¥259</p>
+                        <button class="add-to-cart btn btn-success w-100" 
+                                data-id="2" 
+                                data-name="润滑液体" 
+                                data-price="259" 
+                                data-img="https://picsum.photos/id/21/500/300">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品3：针织衫 -->
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card h-100 shadow">
+                    <img src="https://picsum.photos/id/91/500/300" class="card-img-top" alt="针织衫">
+                    <div class="card-body">
+                        <h5 class="card-title">温柔风针织衫</h5>
+                        <p class="card-text">柔软亲肤，低领设计，搭配半身裙最佳</p>
+                        <p class="card-text text-danger fs-5">¥159</p>
+                        <button class="add-to-cart btn btn-success w-100" 
+                                data-id="3" 
+                                data-name="温柔风针织衫" 
+                                data-price="159" 
+                                data-img="https://picsum.photos/id/91/500/300">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品4：半身裙 -->
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card h-100 shadow">
+                    <img src="https://picsum.photos/id/26/500/300" class="card-img-top" alt="半身裙">
+                    <div class="card-body">
+                        <h5 class="card-title">高腰A字半身裙</h5>
+                        <p class="card-text">遮胯显腿长，雪纺材质，不易起皱</p>
+                        <p class="card-text text-danger fs-5">¥129</p>
+                        <button class="add-to-cart btn btn-success w-100" 
+                                data-id="4" 
+                                data-name="高腰A字半身裙" 
+                                data-price="129" 
+                                data-img="https://picsum.photos/id/26/500/300">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品5：T恤 -->
+            <div class="col-md-6 col-lg-4 col-xl-3 mx-auto">
+                <div class="card h-100 shadow">
+                    <img src="https://picsum.photos/id/64/500/300" class="card-img-top" alt="纯棉T恤">
+                    <div class="card-body">
+                        <h5 class="card-title">纯棉基础款T恤</h5>
+                        <p class="card-text">多色可选，透气吸汗，日常百搭</p>
+                        <p class="card-text text-danger fs-5">¥79</p>
+                        <button class="add-to-cart btn btn-success w-100" 
+                                data-id="5" 
+                                data-name="纯棉基础款T恤" 
+                                data-price="79" 
+                                data-img="https://picsum.photos/id/64/500/300">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 购物车弹窗（默认隐藏，点击购物车按钮显示） -->
+    <div id="cartModal" class="modal fade">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">我的购物车</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- 购物车为空时显示 -->
+                    <div id="emptyCart" class="text-center py-5">
+                        <h6>购物车还是空的，快去添加商品吧！</h6>
+                    </div>
+                    <!-- 购物车商品列表（默认隐藏，有商品时显示） -->
+                    <div id="cartItems" class="d-none">
+                        <div class="list-group mb-3">
+                            <!-- JS会动态添加商品到这里 -->
+                        </div>
+                        <!-- 总价 -->
+                        <div class="d-flex justify-content-between align-items-center fs-4">
+                            <span>订单总价：</span>
+                            <span id="totalPrice" class="text-danger">¥0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">继续购物</button>
+                    <!-- 去付款按钮（点击显示付款弹窗） -->
+                    <button id="payBtn" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#payModal">去付款</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 付款弹窗（默认隐藏，点击去付款显示） -->
+    <div id="payModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">确认付款</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5">订单总价：<span id="payTotal" class="text-danger">¥0</span></p>
+                    <hr>
+                    <h6>选择付款方式：</h6>
+                    <!-- 付款方式选项 -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="payType" id="wechatPay" checked>
+                        <label class="form-check-label" for="wechatPay">微信支付</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="payType" id="alipay">
+                        <label class="form-check-label" for="alipay">支付宝支付</label>
+                    </div>
+                    <!-- 模拟付款二维码（真实场景需对接支付接口生成） -->
+                    <div id="qrcode" class="text-center py-3">
+                        <img src="https://picsum.photos/id/1/200/200" alt="付款二维码" class="img-thumbnail">
+                        <p class="mt-2">扫码后请等待支付结果...</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <!-- 模拟付款成功按钮（真实场景无需此按钮，由支付接口回调） -->
+                    <button id="successBtn" class="btn btn-success">确认付款成功</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 Bootstrap JS（用于弹窗、响应式等交互） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入自己的JS文件（实现购物车、付款逻辑） -->
+    <script src="script.js"></script>
+</body>
+</html>
